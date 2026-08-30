@@ -19,4 +19,20 @@ export class CommonPage {
     async getSampleText(): Promise<void> {    
         await this.sampleLocator.textContent() || '';
     }
-}
+
+        async getStatusCode(url: string){
+            if (!this.request) {
+                throw new Error('APIRequestContext is not available');
+            }
+            const response = await this.request.get(url);
+         const status=await this.request.post(url,{
+            headers:{
+                "authorization": 'Bearer token'
+            },
+            data:{  
+                key:'value'
+            }
+         });
+         return status;   
+        }
+    }
