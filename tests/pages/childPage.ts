@@ -13,6 +13,12 @@ export class ChildPage extends CommonPage {
         const response = await this.request.get('https://example.com');
         const responseText = await response.text();
         const status = await response.status();
+        await expect(status).toBe(200);
+        await expect(status).toBeGreaterThanOrEqual(200);
+        await expect(responseText).toContain('Example Domain');
+        await expect(responseText).not.toBeNull();
+        await expect(responseText).toEqual("spk");
+        const jsonData = await response.json();
     }
 
     async ApiPostExample() {
@@ -33,7 +39,7 @@ export class ChildPage extends CommonPage {
         expect(responseText).not.toBeNull();
         expect(responseText).toEqual("spk");
         const jsonData=await response?.json();
-        
+        expect(jsonData.data.name.toLowerCase()).toBe('example');
     }
 }
 
